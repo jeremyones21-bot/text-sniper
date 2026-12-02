@@ -13,6 +13,10 @@ Built August 2026, open-sourced December 2026.
 - Optional launch at login
 - Runs in the menu bar with no Dock icon
 
+## Download
+
+Download [Text-Sniper-1.0.dmg](https://github.com/jeremyones21-bot/text-sniper/releases/latest/download/Text-Sniper-1.0.dmg), open it, and drag the app to Applications. It is signed with a Developer ID and notarized by Apple.
+
 ## Requirements
 
 - macOS 14 or later
