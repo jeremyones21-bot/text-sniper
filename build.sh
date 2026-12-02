@@ -57,7 +57,7 @@ fi
 
 # --- Install ----------------------------------------------------------------
 DEST="/Applications/$APP"
-echo "→ Installing to $DEST…"
+echo "→ Installing to ${DEST}…"
 killall TextSniper 2>/dev/null || true
 rm -rf "$DEST"
 cp -R "$APP" "$DEST"
