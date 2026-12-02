@@ -45,17 +45,22 @@ cp Info.plist "$CONTENTS/Info.plist"
 # give TCC only a cdhash-based requirement, so every rebuild looks like a NEW app
 # and Screen Recording re-prompts. A real cert makes the requirement identity-based,
 # so the permission grant survives rebuilds.
-IDENTITY=$(security find-identity -v -p codesigning 2>/dev/null \
-    | grep -Eo '"Apple Development: [^"]+"' | head -1 | tr -d '"')
-if [ -n "$IDENTITY" ]; then
+# Signing identity: SIGN_ID overrides; otherwise the first Apple Development identity; else ad-hoc.
+IDENTITY="${SIGN_ID:-$(security find-identity -v -p codesigning 2>/dev/null \
+    | grep -Eo '"Apple Development: [^"]+"' | head -1 | tr -d '"')}"
+if [ -n "$IDENTITY" ] && [ "$IDENTITY" != "-" ]; then
     echo "→ Signing with: $IDENTITY"
-    codesign --force --deep --sign "$IDENTITY" "$APP"
+    codesign --force --deep --options runtime --timestamp --sign "$IDENTITY" "$APP"
 else
-    echo "→ No Apple Development identity found — signing ad-hoc (permission may re-prompt on rebuild)."
+    echo "→ No signing identity found — signing ad-hoc (permission may re-prompt on rebuild)."
     codesign --force --deep --sign - "$APP"
 fi
 
-# --- Install ----------------------------------------------------------------
+if [ "${NO_INSTALL:-0}" = "1" ]; then
+    echo "→ Built at $APP (not installed)"
+    exit 0
+fi
+
 DEST="/Applications/$APP"
 echo "→ Installing to ${DEST}…"
 killall TextSniper 2>/dev/null || true
