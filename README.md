@@ -2,6 +2,8 @@
 
 A small macOS menu-bar utility that copies text off your screen. Press **Cmd+Shift+2**, drag a box over any text, and Text Sniper reads it with Apple's on-device Vision framework and puts it on your clipboard.
 
+Built August 2026, open-sourced December 2026.
+
 ## Features
 
 - Global hotkey (Cmd+Shift+2) that works in any app
